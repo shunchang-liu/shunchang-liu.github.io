@@ -284,7 +284,7 @@ html:not(.js) .panel-bar { display: none; }
 }
 
 .student-note {
-    margin: 32px 0 0;
+    margin: -12px 0 32px;
     padding: 2px 0 2px 14px;
     border-left: 2px solid var(--accent-2);
     font-family: var(--serif);
