@@ -4,7 +4,7 @@ navbar_name: "Shunchang's Homepage"
 # One-line research statement on the homepage (an optional `eyebrow` line can go above the name)
 # Affiliation line, then the research statement (shown larger, in italics)
 intro: >-
-  I'm a PhD student at EPFL in the <a href="https://tml.epfl.ch/" target="_blank" rel="noopener">TML Lab</a>,
+  I'm a PhD student at EPFL in the <a href="https://tml.epfl.ch/" target="_blank" rel="noopener">Theory of Machine Learning (TML) Lab</a>,
   advised by <a href="https://people.epfl.ch/nicolas.flammarion" target="_blank" rel="noopener">Nicolas Flammarion</a>
   and co&#8209;supervised by <a href="https://fra31.github.io/" target="_blank" rel="noopener">Francesco Croce</a> at Aalto University.
 headline: >-
