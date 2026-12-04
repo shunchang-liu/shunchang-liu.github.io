@@ -26,9 +26,6 @@
 <p class="headline">{{ profile.headline }}</p>
 {% if profile.student_note %}<p class="student-note">{{ profile.student_note }}</p>{% endif %}
 
-{%- assign chart_pubs = site.publications | sort: "date" | reverse -%}
-{% include home/pub_chart.html pubs=chart_pubs %}
-
 <div class="facts">
     {% if profile.education %}
     <div class="fact">
