@@ -22,6 +22,7 @@
 </ul>
 </div>
 
+{% if profile.intro %}<p class="intro">{{ profile.intro }}</p>{% endif %}
 <p class="headline">{{ profile.headline }}</p>
 {% if profile.student_note %}<p class="student-note">{{ profile.student_note }}</p>{% endif %}
 

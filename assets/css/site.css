@@ -275,13 +275,23 @@ html:not(.js) .panel-bar { display: none; }
 .contact a { text-decoration: none; }
 .contact a:hover { text-decoration: underline; }
 
-.headline {
-    margin: 32px 0 36px;
-    font-size: 26px;
-    line-height: 1.45;
+.intro {
+    margin: 30px 0 0;
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.6;
     color: var(--ink-2);
+}
+.intro + .headline { margin-top: 14px; }
+.headline {
+    margin: 32px 0 30px;
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--ink);
     letter-spacing: -0.005em;
 }
+.headline .accent { color: var(--accent-2); }
 
 .student-note {
     margin: -12px 0 32px;
@@ -779,7 +789,8 @@ html:not(.js) .panel-bar { display: none; }
     .name { font-size: clamp(30px, 10vw, 42px); }
     .identity { column-gap: 12px; }
     .portrait { width: clamp(48px, 16vw, 60px); height: clamp(48px, 16vw, 60px); }
-    .headline { font-size: 22px; margin: 26px 0 30px; }
+    .intro { font-size: 16px; margin-top: 24px; }
+    .headline { font-size: 19px; margin: 26px 0 26px; }
     .facts { grid-template-columns: 1fr; gap: 22px; }
     .fact + .fact {
         border-left: 0;
