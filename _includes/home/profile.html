@@ -5,7 +5,12 @@
     {%- assign gscholar_url = 'https://scholar.google.com/citations?user=' | append: profile.gscholar -%}
 {%- endif -%}
 
-{% if profile.memorial %}<p class="memorial" role="note">{{ profile.memorial }}</p>{% endif %}
+{% if profile.memorial %}
+<aside class="memorial" aria-label="In memory">
+    <p class="memorial-label">In memory</p>
+    <p>{{ profile.memorial }}</p>
+</aside>
+{% endif %}
 
 <div class="identity">
     <div class="identity-name">
