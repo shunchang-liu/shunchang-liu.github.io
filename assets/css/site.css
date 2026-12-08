@@ -232,6 +232,18 @@ html:not(.js) .panel-bar { display: none; }
 
 /* ---- Profile column ---------------------------------------------------- */
 
+.memorial {
+    margin: 0 0 8px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--serif);
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--muted);
+}
+.memorial a { color: var(--ink-2); }
+
 /* Name, contact row, and portrait share one grid. By default the portrait sits
    beside the name. In .identity-tall (set by site.js when the contact row fits on
    one line next to the photo) it spans from the top of the name to the bottom of
