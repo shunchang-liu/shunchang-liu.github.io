@@ -232,11 +232,12 @@ html:not(.js) .panel-bar { display: none; }
 
 /* ---- Profile column ---------------------------------------------------- */
 
+/* Memorial card: neutral grays in both color modes, as a sign of mourning. */
 .memorial {
     margin: 0 0 12px;
     padding: 14px 18px 15px;
-    background: var(--surface);
-    border-left: 3px solid var(--ink);
+    background: #ececec;
+    border-left: 3px solid #6f6f6f;
     border-radius: 2px;
 }
 .memorial-label {
@@ -246,15 +247,16 @@ html:not(.js) .panel-bar { display: none; }
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ink);
+    color: #555;
 }
 .memorial p:last-child {
     font-family: var(--serif);
     font-size: 16px;
     line-height: 1.55;
-    color: var(--ink);
+    color: #4a4a4a;
 }
-.memorial a { color: var(--ink); text-decoration-color: var(--rule-strong); }
+.memorial a { color: #3a3a3a; text-decoration-color: rgba(58, 58, 58, 0.4); }
+.memorial a:hover { color: #1f1f1f; }
 
 /* Name, contact row, and portrait share one grid. By default the portrait sits
    beside the name. In .identity-tall (set by site.js when the contact row fits on
