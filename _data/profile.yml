@@ -14,7 +14,7 @@ memorial: >-
 intro: >-
   I'm a PhD student at EPFL in the <a href="https://tml.epfl.ch/" target="_blank" rel="noopener">Theory of Machine Learning (TML) Lab</a>,
   advised by <a href="https://people.epfl.ch/nicolas.flammarion" target="_blank" rel="noopener">Nicolas Flammarion</a>
-  and co&#8209;supervised by <a href="https://fra31.github.io/" target="_blank" rel="noopener">Francesco Croce</a> at Aalto University.
+  and co‑supervised by <a href="https://fra31.github.io/" target="_blank" rel="noopener">Francesco Croce</a> at Aalto University.
 headline: >-
   I study why AI models become <span class="accent">misaligned</span>, and how to control them.
 # Short note shown under the headline (HTML allowed); remove to hide it

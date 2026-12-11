@@ -3,8 +3,47 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.data.profile.primary_name }}</title>
-    <meta name="description" content="{% if site.data.profile.intro %}{{ site.data.profile.intro | strip_html | normalize_whitespace | strip }} {% endif %}{{ site.data.profile.headline | strip_html | strip }}">
+    {%- assign profile = site.data.profile -%}
+    {%- capture page_title -%}{% if page.title %}{{ page.title }} · {% endif %}{{ profile.primary_name }}{%- endcapture -%}
+    {%- capture page_description -%}{% if profile.intro %}{{ profile.intro | strip_html | normalize_whitespace | strip }} {% endif %}{{ profile.headline | strip_html | strip }}{%- endcapture -%}
+    {%- assign portrait = profile.portrait_url | absolute_url -%}
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ page_description | escape }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <!-- Share and search previews: name the site and pick the portrait as its image -->
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="{{ profile.primary_name }}">
+    <meta property="og:title" content="{{ page_title | escape }}">
+    <meta property="og:description" content="{{ page_description | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ portrait }}">
+    <meta property="og:image:alt" content="Portrait of {{ profile.primary_name }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:image" content="{{ portrait }}">
+    <script type="application/ld+json">
+    [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": {{ profile.primary_name | jsonify }},
+            "url": {{ "/" | absolute_url | jsonify }}
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": {{ profile.primary_name | jsonify }},
+            "url": {{ "/" | absolute_url | jsonify }},
+            "image": {{ portrait | jsonify }},
+            "jobTitle": "PhD Student",
+            "affiliation": { "@type": "CollegeOrUniversity", "name": "EPFL" },
+            "sameAs": [
+                "https://scholar.google.com/citations?user={{ profile.gscholar }}",
+                "https://github.com/{{ profile.github }}",
+                "https://www.linkedin.com/in/{{ profile.linkedin }}"
+            ]
+        }
+    ]
+    </script>
     <script>
     // Apply the saved color mode before first paint; blue is the default.
     document.documentElement.classList.add("js");
