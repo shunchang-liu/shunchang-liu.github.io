@@ -1,0 +1,4 @@
+# Keep the personal photos in the About panel (Yuebing the cat) out of image
+# search, so search engines use the portrait as this site's picture.
+User-agent: *
+Disallow: /assets/images/etc/
