@@ -10,6 +10,8 @@
     <title>{{ page_title }}</title>
     <meta name="description" content="{{ page_description | escape }}">
     <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <!-- Show no image next to this site in search results -->
+    <meta name="robots" content="max-image-preview:none">
     <!-- Share and search previews: name the site and pick the portrait as its image -->
     <meta property="og:type" content="profile">
     <meta property="og:site_name" content="{{ profile.primary_name }}">
