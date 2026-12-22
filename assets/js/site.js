@@ -262,6 +262,20 @@
         chartLabelsPlaced = true;
     }
 
+    // ---- Dataset downloads ------------------------------------------------
+    // All-time count from Hugging Face; the plain link stays if the request fails.
+    document.querySelectorAll("[data-hf-dataset]").forEach(link => {
+        fetch("https://huggingface.co/api/datasets/" + link.dataset.hfDataset + "?expand[]=downloadsAllTime")
+            .then(response => response.ok ? response.json() : Promise.reject(response.status))
+            .then(data => {
+                if (!Number.isFinite(data.downloadsAllTime)) return;
+                const count = link.querySelector(".download-count");
+                count.textContent = " (" + data.downloadsAllTime.toLocaleString("en-US") + " downloads)";
+                count.hidden = false;
+            })
+            .catch(() => {});
+    });
+
     // ---- Publication filters ----------------------------------------------
     const items = Array.from(document.querySelectorAll(".pub"));
     const topicButtons = document.querySelectorAll("[data-topic]");

@@ -23,6 +23,9 @@
         <a href="{{ link[1] }}" target="_blank" rel="noopener">{{ link[0] }}</a>
         {%- endif -%}
         {%- endfor -%}
+        {%- if item.hf_dataset -%}
+        <a href="https://huggingface.co/datasets/{{ item.hf_dataset }}" target="_blank" rel="noopener" data-hf-dataset="{{ item.hf_dataset }}">Data<span class="download-count" hidden></span></a>
+        {%- endif -%}
     </p>
     {% endif %}
     {% if item.note %}<p class="pub-note">{{ item.note }}</p>{% endif %}
