@@ -683,7 +683,28 @@ html:not(.js) .panel-bar { display: none; }
     gap: 6px 18px;
     margin-top: 10px;
     font-size: 13.5px;
+    align-items: center;
 }
+.pub-links .data-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 11px 3px 7px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    text-decoration: none;
+}
+.pub-links .data-badge:hover { border-color: var(--accent); }
+.data-badge img { display: block; width: 18px; height: 18px; }
+.download-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding-left: 7px;
+    border-left: 1px solid var(--rule);
+    font-variant-numeric: tabular-nums;
+}
+.download-count[hidden] { display: none; }
 .pub-note {
     margin-top: 10px;
     font-size: 13.5px;

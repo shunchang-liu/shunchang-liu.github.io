@@ -24,7 +24,14 @@
         {%- endif -%}
         {%- endfor -%}
         {%- if item.hf_dataset -%}
-        <a href="https://huggingface.co/datasets/{{ item.hf_dataset }}" target="_blank" rel="noopener" data-hf-dataset="{{ item.hf_dataset }}">Data<span class="download-count" hidden></span></a>
+        <a class="data-badge" href="https://huggingface.co/datasets/{{ item.hf_dataset }}" target="_blank" rel="noopener" title="Dataset on Hugging Face" data-hf-dataset="{{ item.hf_dataset }}">
+            <img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="" width="18" height="18">
+            <span>Data</span>
+            <span class="download-count" hidden>
+                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="download-number"></span><span class="sr-only"> downloads</span>
+            </span>
+        </a>
         {%- endif -%}
     </p>
     {% endif %}

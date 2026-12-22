@@ -269,9 +269,10 @@
             .then(response => response.ok ? response.json() : Promise.reject(response.status))
             .then(data => {
                 if (!Number.isFinite(data.downloadsAllTime)) return;
-                const count = link.querySelector(".download-count");
-                count.textContent = " (" + data.downloadsAllTime.toLocaleString("en-US") + " downloads)";
-                count.hidden = false;
+                const number = data.downloadsAllTime.toLocaleString("en-US");
+                link.querySelector(".download-number").textContent = number;
+                link.querySelector(".download-count").hidden = false;
+                link.title = number + " all-time downloads on Hugging Face";
             })
             .catch(() => {});
     });
