@@ -21,10 +21,10 @@
     <img class="portrait" src="{{ profile.portrait_url | relative_url }}" alt="Portrait of {{ profile.primary_name }}" width="88" height="88">
     {% endif %}
 <ul class="contact">
-    {% if profile.email %}<li><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>{% endif %}
-    {% if profile.gscholar %}<li><a href="{{ gscholar_url }}" target="_blank" rel="noopener">Scholar</a></li>{% endif %}
-    {% if profile.linkedin %}<li><a href="https://www.linkedin.com/in/{{ profile.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>{% endif %}
-    {% if profile.github %}<li><a href="https://github.com/{{ profile.github }}" target="_blank" rel="noopener">GitHub</a></li>{% endif %}
+    {% if profile.email %}<li><a href="mailto:{{ profile.email }}">{% include home/icon.html name="email" %}{{ profile.email }}</a></li>{% endif %}
+    {% if profile.gscholar %}<li><a href="{{ gscholar_url }}" target="_blank" rel="noopener">{% include home/icon.html name="scholar" %}Scholar</a></li>{% endif %}
+    {% if profile.linkedin %}<li><a href="https://www.linkedin.com/in/{{ profile.linkedin }}" target="_blank" rel="noopener">{% include home/icon.html name="linkedin" %}LinkedIn</a></li>{% endif %}
+    {% if profile.github %}<li><a href="https://github.com/{{ profile.github }}" target="_blank" rel="noopener">{% include home/icon.html name="github" %}GitHub</a></li>{% endif %}
     {% if profile.twitter %}<li><a href="https://twitter.com/{{ profile.twitter }}" target="_blank" rel="noopener">Twitter</a></li>{% endif %}
 </ul>
 </div>
@@ -34,38 +34,38 @@
 {% if profile.student_note %}<p class="student-note">{{ profile.student_note }}</p>{% endif %}
 
 <div class="facts">
-    {% if profile.education %}
-    <div class="fact">
-        <div class="fact-head"><p class="label">Education</p><button type="button" class="fact-more" hidden></button></div>
-        <div class="fact-scroll" tabindex="0" aria-label="Education (scrollable)">
-            {% for item in profile.education %}
+    {% if site.data.experience %}
+    <div class="fact fact-experience">
+        <div class="fact-head"><p class="label">Experience</p><button type="button" class="fact-more" hidden></button></div>
+        <div class="fact-scroll" tabindex="0" aria-label="Experience (scrollable)">
+            {% for item in site.data.experience %}
             <div class="exp-item">
-                <p class="exp-title">{{ item.position }}</p>
-                <p class="fact-small">{{ item.short_name | default: item.name }}{% if item.tag %} <span class="tag">{{ item.tag }}</span>{% endif %}</p>
-                <p class="fact-small">{{ item.date }}</p>
-                {% if item.advisor %}<p class="fact-small">Advised by {{ item.advisor }}</p>{% endif %}
+                <div class="exp-row">
+                    <p class="exp-title"><a class="exp-name" href="{{ item.url }}" target="_blank" rel="noopener">{{ item.name }}</a>, {{ item.org }}<span class="exp-role">{{ item.role }}</span></p>
+                    <p class="exp-date">{{ item.date }}</p>
+                </div>
+                {% if item.supervisors %}<p class="exp-people">Supervised by {{ item.supervisors }}</p>{% endif %}
+                <ul class="exp-works">
+                    {% for work in item.works %}
+                    <li>{% if work.title %}<a class="exp-work" href="{{ work.link }}" target="_blank" rel="noopener">{{ work.title }}</a>{% if work.venue %} <span class="exp-venue">({{ work.venue }})</span>{% endif %}. {% endif %}{{ work.text }}</li>
+                    {% endfor %}
+                </ul>
             </div>
             {% endfor %}
         </div>
     </div>
     {% endif %}
 
-    {% assign labs = site.data.collaborators.labs %}
-    {% if labs or profile.intern %}
+    {% if profile.education %}
     <div class="fact">
-        <div class="fact-head"><p class="label">Experience</p><button type="button" class="fact-more" hidden></button></div>
-        <div class="fact-scroll" tabindex="0" aria-label="Experience (scrollable)">
-            {% for lab in labs %}
+        <div class="fact-head"><p class="label">Education</p><button type="button" class="fact-more" hidden></button></div>
+        <div class="fact-scroll" tabindex="0" aria-label="Education (scrollable)">
+            {% for item in profile.education %}
             <div class="exp-item">
-                <p class="exp-title"><a href="{{ lab.url }}" target="_blank" rel="noopener">{{ lab.name }}</a></p>
-                <p class="fact-small">{{ lab.position }} · {{ lab.duration }}</p>
-                <p class="fact-small">{{ lab.supervisor }}</p>
-            </div>
-            {% endfor %}
-            {% for item in profile.intern %}
-            <div class="exp-item">
-                <p class="exp-title">{% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</p>
-                <p class="fact-small">{% if item.position %}{{ item.position }} · {% endif %}{{ item.date }}</p>
+                <div class="exp-row">
+                    <p class="exp-title">{{ item.short_name | default: item.name }}{% if item.tag %} <span class="tag">{{ item.tag }}</span>{% endif %}<span class="exp-role">{{ item.position }}</span></p>
+                    <p class="exp-date">{{ item.date }}</p>
+                </div>
             </div>
             {% endfor %}
         </div>

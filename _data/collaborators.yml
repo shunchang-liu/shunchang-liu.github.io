@@ -1,22 +1,3 @@
-labs:
-  - name: Secure and Private AI (SPY) Lab, ETH Zürich
-    url: https://spylab.ai/
-    duration: 2026
-    position: Master's Thesis
-    supervisor: Prof. Florian Tramèr
-
-  - name: Learning & Adaptive Systems Group, ETH Zürich
-    url: https://las.inf.ethz.ch/
-    duration: 2025
-    position: Semester Project
-    supervisor: Prof. Andreas Krause
-
-  - name: Artificial Intelligence Laboratory, EPFL
-    url: https://www.epfl.ch/labs/lia/
-    duration: 2024
-    position: Semester Project
-    supervisor: Prof. Boi Faltings
-
 collaborators:
   - name: Francesco Croce
     url: https://fra31.github.io/

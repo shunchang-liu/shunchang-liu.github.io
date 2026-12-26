@@ -274,8 +274,8 @@ html:not(.js) .panel-bar { display: none; }
 .identity-name { grid-area: name; }
 .identity .contact { grid-area: contact; }
 .identity .portrait { grid-area: photo; }
-.identity-tall { grid-template-areas: "name photo" "contact photo"; }
-.identity-tall .portrait { align-self: start; }
+.identity-tall { grid-template-areas: "name photo" "contact photo"; column-gap: 8px; }
+.identity-tall .portrait { align-self: start; margin-right: clamp(0px, 12vw - 134px, 40px); }
 .portrait {
     width: 88px;
     height: 88px;
@@ -294,11 +294,17 @@ html:not(.js) .panel-bar { display: none; }
 .contact {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 18px;
+    gap: 6px 12px;
     font-size: 13.5px;
     color: var(--ink-2);
 }
 .contact a { text-decoration: none; }
+.contact .icon {
+    width: 1.05em;
+    height: 1.05em;
+    margin-right: 0.35em;
+    vertical-align: -0.16em;
+}
 .contact a:hover { text-decoration: underline; }
 
 .intro {
@@ -331,16 +337,14 @@ html:not(.js) .panel-bar { display: none; }
 .student-note a { color: var(--accent); }
 
 .facts {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
     border-top: 1px solid var(--rule);
     padding-top: 20px;
 }
 .fact { position: relative; min-width: 0; }
 .fact + .fact {
-    border-left: 1px solid var(--rule);
-    padding-left: 18px;
-    margin-left: 18px;
+    margin-top: 22px;
+    border-top: 1px solid var(--rule);
+    padding-top: 20px;
 }
 .fact-head {
     display: flex;
@@ -385,8 +389,10 @@ html:not(.js) .panel-bar { display: none; }
 .fact-scroll.scrolled { --fade-top: 20px; }
 .fact-scroll.at-end { --fade-bottom: 0px; }
 .fact-scroll:focus-visible { outline-offset: 4px; }
+.fact-experience .fact-scroll { max-height: 19rem; }
 .tag {
     display: inline-block;
+    font-family: var(--sans);
     margin-left: 4px;
     padding: 0 7px;
     font-size: 11px;
@@ -405,6 +411,39 @@ html:not(.js) .panel-bar { display: none; }
     line-height: 1.3;
 }
 .exp-title a { text-decoration-color: var(--rule); }
+
+/* One entry, laid out like the CV: name and role left, dates right, works below. */
+.exp-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+}
+.exp-name { font-weight: 500; color: var(--accent); }
+.exp-role { font-family: var(--sans); font-size: 13px; color: var(--ink-2); }
+.exp-role::before { content: "·"; margin: 0 6px; color: var(--muted); }
+.exp-date { flex: none; font-size: 13px; color: var(--muted); }
+.exp-people {
+    margin-top: 2px;
+    font-family: var(--serif);
+    font-size: 15px;
+    font-style: italic;
+    color: var(--ink-2);
+}
+.exp-people a { text-decoration-color: var(--rule); }
+.exp-works {
+    margin-top: 5px;
+    padding-left: 16px;
+    list-style: disc;
+    font-family: var(--serif);
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: var(--ink-2);
+}
+.exp-works li::marker { color: var(--muted); }
+.exp-work { font-weight: 500; color: var(--ink); text-decoration-color: var(--rule); }
+.exp-venue { white-space: nowrap; }
+.fact-experience .exp-item + .exp-item { margin-top: 20px; }
 
 .nav {
     display: flex;
@@ -838,14 +877,9 @@ html:not(.js) .panel-bar { display: none; }
     .portrait { width: clamp(48px, 16vw, 60px); height: clamp(48px, 16vw, 60px); }
     .intro { font-size: 16px; margin-top: 24px; }
     .headline { font-size: 19px; margin: 26px 0 26px; }
-    .facts { grid-template-columns: 1fr; gap: 22px; }
-    .fact + .fact {
-        border-left: 0;
-        padding-left: 0;
-        margin-left: 0;
-        border-top: 1px solid var(--rule);
-        padding-top: 20px;
-    }
+    .exp-row { flex-direction: column; gap: 1px; }
+    .fact-scroll { max-height: none; }
+    .fact-experience .fact-scroll { max-height: 24rem; }
     .panel-title { font-size: 32px; }
     /* The chart scales down on phones; larger user-unit text keeps it readable. */
     .pub-chart-axis text { font-size: 20px; }
