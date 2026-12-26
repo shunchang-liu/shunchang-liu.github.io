@@ -240,8 +240,17 @@ html:not(.js) .panel-bar { display: none; }
     border-left: 3px solid #6f6f6f;
     border-radius: 2px;
 }
-.memorial-label {
+.memorial-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
     margin-bottom: 6px;
+}
+.memorial-toggle { display: none; font-size: 12.5px; color: #555; white-space: nowrap; }
+.js .memorial-toggle { display: block; }
+.memorial-toggle:hover { color: #1f1f1f; }
+.memorial-label {
     font-family: var(--sans);
     font-size: 11.5px;
     font-weight: 600;
@@ -264,6 +273,7 @@ html:not(.js) .panel-bar { display: none; }
     padding-right: 14px;
     overflow-y: auto;
 }
+.memorial.open .memorial-text { max-height: none; }
 .memorial-text::-webkit-scrollbar { width: 8px; }
 .memorial-text::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.06); border-radius: 4px; }
 .memorial-text::-webkit-scrollbar-thumb { background: #a3a3a3; border-radius: 4px; }

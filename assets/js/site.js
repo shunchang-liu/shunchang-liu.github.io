@@ -187,6 +187,14 @@
     window.addEventListener("resize", () => { clearTimeout(portraitTimer); portraitTimer = setTimeout(fitPortrait, 150); });
     window.addEventListener("hashchange", () => requestAnimationFrame(fitPortrait));
 
+    // ---- Memorial: scrolls by default, one click shows it in full -------------
+    const memorialToggle = document.querySelector(".memorial-toggle");
+    if (memorialToggle) memorialToggle.addEventListener("click", () => {
+        const open = memorialToggle.closest(".memorial").classList.toggle("open");
+        memorialToggle.setAttribute("aria-expanded", String(open));
+        memorialToggle.textContent = open ? "Show less ↑" : "Show all ↓";
+    });
+
     // ---- Publication chart labels ------------------------------------------
     // Each label tries above, below, right, then left of its dot and keeps the first
     // spot that overlaps no other dot or already placed label and stays inside the chart.
