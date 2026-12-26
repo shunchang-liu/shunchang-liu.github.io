@@ -8,7 +8,7 @@
 {% if profile.memorial %}
 <aside class="memorial" aria-label="In memory">
     <p class="memorial-label">In memory</p>
-    <p>{{ profile.memorial }}</p>
+    {% for entry in profile.memorial %}<p>{{ entry }}</p>{% endfor %}
 </aside>
 {% endif %}
 
