@@ -256,6 +256,7 @@ html:not(.js) .panel-bar { display: none; }
     color: #4a4a4a;
 }
 .memorial-text p + p { margin-top: 10px; }
+.memorial-date { margin-right: 4px; font-family: var(--sans); font-size: 12.5px; color: #666; white-space: nowrap; }
 /* Folded to its first two lines until opened; without JavaScript it shows in full. */
 .js .memorial:not(.open) .memorial-text {
     max-height: 3.1em;
