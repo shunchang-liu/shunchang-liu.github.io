@@ -390,6 +390,8 @@ html:not(.js) .panel-bar { display: none; }
 .fact-scroll.at-end { --fade-bottom: 0px; }
 .fact-scroll:focus-visible { outline-offset: 4px; }
 .fact-experience .fact-scroll { max-height: 19rem; }
+.fact-education .fact-scroll { max-height: 3.4rem; --fade-bottom: 20px; }
+.fact-education .fact-scroll.at-end { --fade-bottom: 0px; }
 .tag {
     display: inline-block;
     font-family: var(--sans);
@@ -878,8 +880,8 @@ html:not(.js) .panel-bar { display: none; }
     .intro { font-size: 16px; margin-top: 24px; }
     .headline { font-size: 19px; margin: 26px 0 26px; }
     .exp-row { flex-direction: column; gap: 1px; }
-    .fact-scroll { max-height: none; }
-    .fact-experience .fact-scroll { max-height: 24rem; }
+    .fact-experience .fact-scroll { max-height: 22rem; }
+    .fact-education .fact-scroll { max-height: 4.8rem; }
     .panel-title { font-size: 32px; }
     /* The chart scales down on phones; larger user-unit text keeps it readable. */
     .pub-chart-axis text { font-size: 20px; }

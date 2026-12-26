@@ -1,4 +1,4 @@
-# Experience shown on the homepage, newest first. Wording follows the CV.
+# Experience shown on the homepage, newest first. Shorter than the CV on purpose, one key point each.
 - name: TML Lab
   org: EPFL
   url: https://tml.epfl.ch/
@@ -8,7 +8,7 @@
     <a href="https://people.epfl.ch/nicolas.flammarion">Nicolas Flammarion</a> and
     <a href="https://fra31.github.io/">Francesco Croce</a> (Aalto)
   works:
-    - text: Currently working on reward hacking and emergent misalignment.
+    - text: Working on reward hacking and emergent misalignment.
 
 - name: SPY Lab
   org: ETH Zürich
@@ -19,10 +19,10 @@
     <a href="https://www.floriantramer.com/">Florian Tramèr</a> and
     <a href="https://lukas-fluri.com/">Lukas Fluri</a>
   works:
-    - title: Emergent Misalignment in Vision-Language Models
+    - title: Emergent Misalignment in VLMs
       venue: ICLR 2027
       link: https://arxiv.org/abs/2609.35291
-      text: Showed that narrow multimodal fine-tuning induces unsafe behavior on unrelated tasks, extending emergent misalignment from text-only to multimodal models.
+      text: Narrow fine-tuning can make a model unsafe on unrelated tasks.
 
 - name: LAS Group
   org: ETH Zürich
@@ -33,10 +33,10 @@
     <a href="https://las.inf.ethz.ch/krausea">Andreas Krause</a> and
     <a href="https://www.xccyn.com/">Xin Chen</a>
   works:
-    - title: Preference Instability Detection and Mitigation in Reward Models
+    - title: Preference Instability in Reward Models
       venue: ICML Workshop 2026
       link: https://arxiv.org/abs/2605.16339
-      text: Found that RLHF reward models can reverse preferences under semantic-preserving perturbations, traced this instability to sparse internal features, and mitigated it without retraining the model.
+      text: Rewording alone can flip a reward model's preference. We traced why and reduced it without retraining.
 
 - name: LIA
   org: EPFL
@@ -45,10 +45,10 @@
   date: Sep. 2024 – Jan. 2025
   supervisors: <a href="https://people.epfl.ch/boi.faltings?lang=en">Boi Faltings</a>
   works:
-    - title: Copyright Infringement Detection and Mitigation for Diffusion Models
+    - title: Copyright Infringement in Diffusion Models
       venue: ACM MM 2025
       link: https://arxiv.org/abs/2502.15278
-      text: Built CopyJudge, a VLM framework that assesses copyright infringement through multi-agent debate and reduces infringement risk in diffusion models through text-prompt and latent-noise optimization.
+      text: CopyJudge spots infringement through multi-agent debate and helps models avoid it.
 
 - name: Concordia AI
   org: Beijing
@@ -56,6 +56,6 @@
   role: Intern
   date: Apr. – Aug. 2024, Jun. – Aug. 2025
   works:
-    - title: Frontier AI Risk Assessment Platform
+    - title: Frontier AI Risk Assessment
       link: https://airiskmonitor.net/doc/en/about
-      text: Implemented a platform based on Inspect Evals, supporting automated evaluations of misuse risks, model honesty, and self-awareness.
+      text: Built a platform that automatically tests models for misuse risks, honesty, and self-awareness.
