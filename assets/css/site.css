@@ -257,13 +257,8 @@ html:not(.js) .panel-bar { display: none; }
 }
 .memorial-text p + p { margin-top: 10px; }
 .memorial-date { margin-right: 4px; font-family: var(--sans); font-size: 12.5px; color: #666; white-space: nowrap; }
-/* Folded to its first two lines until opened; without JavaScript it shows in full. */
-.js .memorial:not(.open) .memorial-text {
-    max-height: 3.1em;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
-}
+/* Folded to exactly three full lines until opened; without JavaScript it shows in full. */
+.js .memorial:not(.open) .memorial-text { max-height: 4.65em; overflow: hidden; }
 .memorial-toggle { display: none; margin-top: 6px; font-size: 12.5px; color: #555; }
 .js .memorial-toggle { display: block; }
 .memorial-toggle:hover { color: #1f1f1f; }
