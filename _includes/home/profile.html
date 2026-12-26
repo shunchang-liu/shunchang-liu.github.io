@@ -36,39 +36,35 @@
 <div class="facts">
     {% if site.data.experience %}
     <div class="fact fact-experience">
-        <div class="fact-head"><p class="label">Experience</p><button type="button" class="fact-more" hidden></button></div>
-        <div class="fact-scroll" tabindex="0" aria-label="Experience (scrollable)">
-            {% for item in site.data.experience %}
-            <div class="exp-item">
-                <div class="exp-row">
-                    <p class="exp-title"><a class="exp-name" href="{{ item.url }}" target="_blank" rel="noopener">{{ item.name }}</a>, {{ item.org }}<span class="exp-role">{{ item.role }}</span></p>
-                    <p class="exp-date">{{ item.date }}</p>
-                </div>
-                {% if item.supervisors %}<p class="exp-people">Supervised by {{ item.supervisors }}</p>{% endif %}
-                <ul class="exp-works">
-                    {% for work in item.works %}
-                    <li>{% if work.title %}<a class="exp-work" href="{{ work.link }}" target="_blank" rel="noopener">{{ work.title }}</a>{% if work.venue %} <span class="exp-venue">({{ work.venue }})</span>{% endif %}. {% endif %}{{ work.text }}</li>
-                    {% endfor %}
-                </ul>
+        <p class="label">Experience</p>
+        {% for item in site.data.experience %}
+        <div class="exp-item">
+            <div class="exp-row">
+                <p class="exp-title"><a class="exp-name" href="{{ item.url }}" target="_blank" rel="noopener">{{ item.name }}</a>, {{ item.org }}<span class="exp-role">{{ item.role }}</span></p>
+                <p class="exp-date">{{ item.date }}</p>
             </div>
-            {% endfor %}
+            {% if item.supervisors %}<p class="exp-people">Supervised by {{ item.supervisors }}</p>{% endif %}
+            <ul class="exp-works">
+                {% for work in item.works %}
+                <li>{% if work.title %}<a class="exp-work" href="{{ work.link }}" target="_blank" rel="noopener">{{ work.title }}</a>{% if work.venue %} <span class="exp-venue">({{ work.venue }})</span>{% endif %}. {% endif %}{{ work.text }}</li>
+                {% endfor %}
+            </ul>
         </div>
+        {% endfor %}
     </div>
     {% endif %}
 
     {% if profile.education %}
-    <div class="fact fact-education">
-        <div class="fact-head"><p class="label">Education</p><button type="button" class="fact-more" hidden></button></div>
-        <div class="fact-scroll" tabindex="0" aria-label="Education (scrollable)">
-            {% for item in profile.education %}
-            <div class="exp-item">
-                <div class="exp-row">
-                    <p class="exp-title">{{ item.short_name | default: item.name }}{% if item.tag %} <span class="tag">{{ item.tag }}</span>{% endif %}<span class="exp-role">{{ item.position }}</span></p>
-                    <p class="exp-date">{{ item.date }}</p>
-                </div>
+    <div class="fact">
+        <p class="label">Education</p>
+        {% for item in profile.education %}
+        <div class="exp-item">
+            <div class="exp-row">
+                <p class="exp-title">{{ item.short_name | default: item.name }}{% if item.tag %} <span class="tag">{{ item.tag }}</span>{% endif %}<span class="exp-role">{{ item.position }}</span></p>
+                <p class="exp-date">{{ item.date }}</p>
             </div>
-            {% endfor %}
         </div>
+        {% endfor %}
     </div>
     {% endif %}
 </div>

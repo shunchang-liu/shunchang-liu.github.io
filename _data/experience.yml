@@ -52,6 +52,7 @@
   role: Intern
   date: Apr. – Aug. 2024, Jun. – Aug. 2025
   works:
-    - title: Frontier AI Risk Assessment
-      link: https://airiskmonitor.net/doc/en/about
-      text: Built a platform that automatically tests models for misuse risks, honesty, and self-awareness.
+    - text: >-
+        Built an <a href="https://airiskmonitor.net/doc/en/about">automated platform</a> for evaluating frontier AI risks, and contributed to two reports on
+        <a href="https://concordia-ai.com/research/frontier-ai-risk-management-framework/">AI risk management</a> and
+        <a href="https://concordia-ai.com/research/responsible-innovation-in-ai-x-life-sciences/">AI in life sciences</a>.
