@@ -32,7 +32,7 @@
     - title: Preference Instability in Reward Models
       venue: ICML Workshop 2026
       link: https://arxiv.org/abs/2605.16339
-      text: Semantic-preserving perturbations can flip a reward model's preference. We traced why and reduced it without retraining.
+      text: Semantic-preserving perturbations can flip a reward model's preference, which we traced to sparse internal features and mitigated without retraining.
 
 - name: LIA
   org: EPFL
