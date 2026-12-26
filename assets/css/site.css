@@ -240,30 +240,8 @@ html:not(.js) .panel-bar { display: none; }
     border-left: 3px solid #6f6f6f;
     border-radius: 2px;
 }
-/* Closed by default: the label and names stay visible, the text opens on click. */
-.memorial summary {
-    position: relative;
-    padding-right: 24px;
-    list-style: none;
-    cursor: pointer;
-}
-.memorial summary::-webkit-details-marker { display: none; }
-.memorial summary::after {
-    content: "";
-    position: absolute;
-    right: 4px;
-    top: 50%;
-    width: 7px;
-    height: 7px;
-    margin-top: -6px;
-    border-right: 1.5px solid #6f6f6f;
-    border-bottom: 1.5px solid #6f6f6f;
-    transform: rotate(45deg);
-}
-.memorial details[open] summary::after { margin-top: -2px; transform: rotate(-135deg); }
 .memorial-label {
-    display: block;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
     font-family: var(--sans);
     font-size: 11.5px;
     font-weight: 600;
@@ -271,14 +249,23 @@ html:not(.js) .panel-bar { display: none; }
     text-transform: uppercase;
     color: #555;
 }
-.memorial-names, .memorial p {
+.memorial-text {
     font-family: var(--serif);
     font-size: 16px;
     line-height: 1.55;
     color: #4a4a4a;
 }
-.memorial-names { display: block; }
-.memorial p { margin-top: 10px; }
+.memorial-text p + p { margin-top: 10px; }
+/* Folded to its first two lines until opened; without JavaScript it shows in full. */
+.js .memorial:not(.open) .memorial-text {
+    max-height: 3.1em;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+}
+.memorial-toggle { display: none; margin-top: 6px; font-size: 12.5px; color: #555; }
+.js .memorial-toggle { display: block; }
+.memorial-toggle:hover { color: #1f1f1f; }
 .memorial a { color: #3a3a3a; text-decoration-color: rgba(58, 58, 58, 0.4); }
 .memorial a:hover { color: #1f1f1f; }
 

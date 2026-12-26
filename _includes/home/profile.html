@@ -7,10 +7,11 @@
 
 {% if profile.memorial %}
 <aside class="memorial" aria-label="In memory">
-    <details>
-        <summary><span class="memorial-label">In memory</span><span class="memorial-names">{{ profile.memorial_names }}</span></summary>
+    <p class="memorial-label">In memory</p>
+    <div class="memorial-text" id="memorial-text">
         {% for entry in profile.memorial %}<p>{{ entry }}</p>{% endfor %}
-    </details>
+    </div>
+    <button type="button" class="memorial-toggle" aria-expanded="false" aria-controls="memorial-text">Read more ↓</button>
 </aside>
 {% endif %}
 
