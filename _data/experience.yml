@@ -15,23 +15,19 @@
   url: https://spylab.ai/
   role: Master's Thesis Student
   date: Feb. 2026 – Aug. 2026
-  supervisors: >-
-    <a href="https://www.floriantramer.com/">Florian Tramèr</a> and
-    <a href="https://lukas-fluri.com/">Lukas Fluri</a>
+  supervisors: <a href="https://www.floriantramer.com/">Florian Tramèr</a>
   works:
-    - title: Emergent Misalignment in VLMs
+    - title: Multimodal Emergent Misalignment
       venue: ICLR 2027
       link: https://arxiv.org/abs/2609.35291
-      text: Narrow fine-tuning can make a model unsafe on unrelated tasks.
+      text: Beyond text, narrow multimodal fine-tuning can also make vision-language models unsafe on unrelated tasks.
 
 - name: LAS Group
   org: ETH Zürich
   url: https://las.inf.ethz.ch/
   role: Semester Project Student
   date: Mar. 2025 – Dec. 2025
-  supervisors: >-
-    <a href="https://las.inf.ethz.ch/krausea">Andreas Krause</a> and
-    <a href="https://www.xccyn.com/">Xin Chen</a>
+  supervisors: <a href="https://las.inf.ethz.ch/krausea">Andreas Krause</a>
   works:
     - title: Preference Instability in Reward Models
       venue: ICML Workshop 2026
