@@ -20,7 +20,7 @@
     - title: Multimodal Emergent Misalignment
       venue: ICLR 2027
       link: https://arxiv.org/abs/2609.35291
-      text: Beyond text, narrow multimodal fine-tuning can also make vision-language models unsafe on unrelated tasks.
+      text: Narrow multimodal fine-tuning can make vision-language models broadly misaligned on unrelated tasks.
 
 - name: LAS Group
   org: ETH Zürich
@@ -32,7 +32,7 @@
     - title: Preference Instability in Reward Models
       venue: ICML Workshop 2026
       link: https://arxiv.org/abs/2605.16339
-      text: Rewording alone can flip a reward model's preference. We traced why and reduced it without retraining.
+      text: Semantic-preserving perturbations can flip a reward model's preference. We traced why and reduced it without retraining.
 
 - name: LIA
   org: EPFL
@@ -44,7 +44,7 @@
     - title: Copyright Infringement in Diffusion Models
       venue: ACM MM 2025
       link: https://arxiv.org/abs/2502.15278
-      text: CopyJudge spots infringement through multi-agent debate and helps models avoid it.
+      text: CopyJudge detects copyright infringement in generated images through multi-agent debate and helps models avoid it.
 
 - name: Concordia AI
   org: Beijing
