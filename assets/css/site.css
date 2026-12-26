@@ -240,8 +240,30 @@ html:not(.js) .panel-bar { display: none; }
     border-left: 3px solid #6f6f6f;
     border-radius: 2px;
 }
+/* Closed by default: the label and names stay visible, the text opens on click. */
+.memorial summary {
+    position: relative;
+    padding-right: 24px;
+    list-style: none;
+    cursor: pointer;
+}
+.memorial summary::-webkit-details-marker { display: none; }
+.memorial summary::after {
+    content: "";
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin-top: -6px;
+    border-right: 1.5px solid #6f6f6f;
+    border-bottom: 1.5px solid #6f6f6f;
+    transform: rotate(45deg);
+}
+.memorial details[open] summary::after { margin-top: -2px; transform: rotate(-135deg); }
 .memorial-label {
-    margin-bottom: 6px;
+    display: block;
+    margin-bottom: 4px;
     font-family: var(--sans);
     font-size: 11.5px;
     font-weight: 600;
@@ -249,13 +271,14 @@ html:not(.js) .panel-bar { display: none; }
     text-transform: uppercase;
     color: #555;
 }
-.memorial p:not(.memorial-label) {
+.memorial-names, .memorial p {
     font-family: var(--serif);
     font-size: 16px;
     line-height: 1.55;
     color: #4a4a4a;
 }
-.memorial p:not(.memorial-label) + p { margin-top: 10px; }
+.memorial-names { display: block; }
+.memorial p { margin-top: 10px; }
 .memorial a { color: #3a3a3a; text-decoration-color: rgba(58, 58, 58, 0.4); }
 .memorial a:hover { color: #1f1f1f; }
 
