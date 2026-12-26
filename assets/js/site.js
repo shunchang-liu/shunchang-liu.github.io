@@ -187,22 +187,6 @@
     window.addEventListener("resize", () => { clearTimeout(portraitTimer); portraitTimer = setTimeout(fitPortrait, 150); });
     window.addEventListener("hashchange", () => requestAnimationFrame(fitPortrait));
 
-    // ---- Memorial fold -------------------------------------------------------
-    const memorial = document.querySelector(".memorial");
-    const memorialToggle = memorial && memorial.querySelector(".memorial-toggle");
-    if (memorialToggle) {
-        const setOpen = open => {
-            memorial.classList.toggle("open", open);
-            memorialToggle.setAttribute("aria-expanded", String(open));
-            memorialToggle.textContent = open ? "Show less ↑" : "Read more ↓";
-        };
-        memorialToggle.addEventListener("click", () => setOpen(!memorial.classList.contains("open")));
-        // Keyboard focus on a link in the folded text opens it.
-        memorial.querySelector(".memorial-text").addEventListener("focusin", event => {
-            if (event.target.matches(":focus-visible")) setOpen(true);
-        });
-    }
-
     // ---- Publication chart labels ------------------------------------------
     // Each label tries above, below, right, then left of its dot and keeps the first
     // spot that overlaps no other dot or already placed label and stays inside the chart.

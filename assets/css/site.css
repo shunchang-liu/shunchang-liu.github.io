@@ -257,11 +257,20 @@ html:not(.js) .panel-bar { display: none; }
 }
 .memorial-text p + p { margin-top: 10px; }
 .memorial-date { margin-right: 4px; font-family: var(--sans); font-size: 12.5px; color: #666; white-space: nowrap; }
-/* Folded to exactly three full lines until opened; without JavaScript it shows in full. */
-.js .memorial:not(.open) .memorial-text { max-height: 4.65em; overflow: hidden; }
-.memorial-toggle { display: none; margin-top: 6px; font-size: 12.5px; color: #555; }
-.js .memorial-toggle { display: block; }
-.memorial-toggle:hover { color: #1f1f1f; }
+/* Three full lines, the rest scrolls. The scrollbar is styled so that it stays
+   visible and draggable even where the system hides scrollbars. */
+.memorial-text {
+    max-height: 4.65em;
+    padding-right: 14px;
+    overflow-y: auto;
+}
+.memorial-text::-webkit-scrollbar { width: 8px; }
+.memorial-text::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.06); border-radius: 4px; }
+.memorial-text::-webkit-scrollbar-thumb { background: #a3a3a3; border-radius: 4px; }
+.memorial-text::-webkit-scrollbar-thumb:hover { background: #7d7d7d; }
+@supports not selector(::-webkit-scrollbar) {
+    .memorial-text { scrollbar-width: thin; scrollbar-color: #a3a3a3 rgba(0, 0, 0, 0.06); }
+}
 .memorial a { color: #3a3a3a; text-decoration-color: rgba(58, 58, 58, 0.4); }
 .memorial a:hover { color: #1f1f1f; }
 
